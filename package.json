@@ -1,0 +1,9 @@
+{
+  "name": "detetives-de-dados",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Detetives de Dados — atividade SQL com placar ao vivo (adaptado para Vercel + Upstash Redis)",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/pagina.js": {
+      "includeFiles": "templates/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/api/pagina" },
+    { "source": "/placar", "destination": "/api/pagina?pagina=placar" },
+    { "source": "/api.php", "destination": "/api/placar" }
+  ]
+}
