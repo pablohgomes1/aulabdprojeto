@@ -3,7 +3,7 @@
  * Para mudar o dia ou o horário da aula, altere ABRE e FECHA abaixo
  * ou defina as variáveis de ambiente ABRE / FECHA na Vercel.
  */
-const ABRE = process.env.ABRE || '2026-12-03T18:50:00-03:00';   // site liberado e placar aberto
+const ABRE = process.env.ABRE || '2026-12-03T08:00:00-03:00';   // liberado temporariamente para testes (original: 18:50)
 const FECHA = process.env.FECHA || '2026-12-03T21:00:00-03:00'; // placar congela
 const FUSO = 'America/Sao_Paulo';
 
