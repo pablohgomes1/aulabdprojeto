@@ -97,7 +97,8 @@ module.exports = async function handler(req, res) {
   } catch (err) {
     console.error('Erro na API do placar:', err);
     status = 500;
-    r = { erro: 'Erro no servidor do placar.' };
+    const msgSegura = String(err && err.message ? err.message : err).replace(/https?:\/\/\S+/g, '[url]');
+    r = { erro: 'Erro no servidor do placar.', detalhe: msgSegura };
   }
 
   res.statusCode = status;
