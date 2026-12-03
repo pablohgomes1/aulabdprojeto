@@ -106,17 +106,14 @@ section{display:flex; flex-direction:column; gap:16px; scroll-margin-top:58px}
 .banner p{font-size:1.08rem; line-height:1.65}
 .banner .hl{color:#fff; font-weight:700; background:rgba(255,255,255,.16); padding:1px 7px; border-radius:4px}
 
-.anatomy{border:1px solid var(--line); padding:16px; display:flex; flex-direction:column; gap:14px}
+.anatomy{border:1px solid var(--line); border-radius:4px; padding:16px; display:flex; flex-direction:column; gap:14px; background:var(--card)}
 .scroll{overflow-x:auto; max-width:100%}
 table{border-collapse:collapse; font-size:.9rem; font-variant-numeric:tabular-nums; width:100%}
 th,td{border:1px solid var(--line); padding:6px 10px; text-align:left; white-space:nowrap}
 th{font-family:var(--f-mono); font-weight:600; font-size:.78rem; background:var(--green-800); color:#fff}
-.anatomy .col-hl{background:color-mix(in srgb, var(--marker) 45%, transparent)}
-.anatomy th.col-hl{background:#b8920f}
-.anatomy tr.row-hl td{background:color-mix(in srgb, var(--green-500) 20%, transparent)}
+.anatomy tbody tr:nth-child(even) td{background:var(--surface)}
 .legend{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px}
-.legend div{display:flex; gap:10px; align-items:flex-start; font-size:.92rem}
-.sw{flex:none; width:18px; height:18px; margin-top:3px; border:1px solid var(--line)}
+.legend div{display:flex; gap:10px; align-items:flex-start; font-size:.92rem; padding:8px 10px; border:1px solid var(--line); border-left:3px solid var(--green-500); border-radius:4px; background:var(--surface)}
 
 .kit{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px}
 .cmd{border:1px solid var(--line); border-left:4px solid var(--green-500); padding:12px 14px; display:flex; flex-direction:column; gap:6px; min-width:0; background:var(--card); border-radius:4px}
@@ -353,18 +350,18 @@ button:disabled{opacity:.5; cursor:wait}
             <span class="eyebrow">Exemplo da tabela <code>alunos</code></span>
             <div class="scroll">
               <table>
-                <thead><tr><th>id</th><th class="col-hl">nome</th><th>turma</th><th>idade</th><th>lanche_favorito</th></tr></thead>
+                <thead><tr><th>id</th><th>nome</th><th>turma</th><th>idade</th><th>lanche_favorito</th></tr></thead>
                 <tbody>
-                  <tr><td>1</td><td class="col-hl">Ana Beatriz</td><td>9A</td><td>14</td><td>pão de queijo</td></tr>
-                  <tr class="row-hl"><td>2</td><td class="col-hl">Bruno Henrique</td><td>9A</td><td>15</td><td>coxinha</td></tr>
-                  <tr><td>3</td><td class="col-hl">Camila Rocha</td><td>9A</td><td>14</td><td>salada de frutas</td></tr>
+                  <tr><td>1</td><td>Ana Beatriz</td><td>9A</td><td>14</td><td>pão de queijo</td></tr>
+                  <tr><td>2</td><td>Bruno Henrique</td><td>9A</td><td>15</td><td>coxinha</td></tr>
+                  <tr><td>3</td><td>Camila Rocha</td><td>9A</td><td>14</td><td>salada de frutas</td></tr>
                 </tbody>
               </table>
             </div>
             <div class="legend">
-              <div><span class="sw" style="background:color-mix(in srgb, var(--marker) 45%, transparent)"></span><span><b>Coluna</b>: um tipo de dado (ex.: nome).</span></div>
-              <div><span class="sw" style="background:color-mix(in srgb, var(--green-500) 20%, transparent)"></span><span><b>Linha</b>: todos os dados de uma pessoa.</span></div>
-              <div><span class="sw" style="background:var(--green-800)"></span><span><b>id</b>: número único de cada aluno.</span></div>
+              <div><span><b>Coluna</b>: cada cabeçalho vertical (ex.: <code>nome</code>, <code>turma</code>).</span></div>
+              <div><span><b>Linha</b>: cada registro horizontal com todos os dados de uma pessoa.</span></div>
+              <div><span><b>id</b>: número único de cada aluno na tabela.</span></div>
             </div>
           </div>
         </section>
