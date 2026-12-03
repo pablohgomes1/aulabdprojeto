@@ -109,12 +109,18 @@ th{font-family:var(--f-mono); font-weight:600; font-size:.78rem; background:var(
 .legend div{display:flex; gap:10px; align-items:flex-start; font-size:.92rem}
 .sw{flex:none; width:18px; height:18px; margin-top:3px; border:1px solid var(--line)}
 
-.kit{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:12px}
-.cmd{border:1px solid var(--line); border-left:4px solid var(--green-500); padding:12px 14px; display:flex; flex-direction:column; gap:6px; min-width:0; background:var(--card)}
+.kit{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:12px}
+.cmd{border:1px solid var(--line); border-left:4px solid var(--green-500); padding:12px 14px; display:flex; flex-direction:column; gap:6px; min-width:0; background:var(--card); border-radius:4px}
+.cmd-top{display:flex; justify-content:space-between; align-items:center; gap:8px}
 .cmd .kw{font-family:var(--f-mono); font-weight:600; color:var(--link); font-size:1rem}
 .cmd .pt{font-size:.92rem}
-.cmd pre{margin:0; background:var(--code-bg); color:var(--code-ink); font-family:var(--f-mono); font-size:.8rem; padding:9px 12px; overflow-x:auto}
-.tip{border:1px solid var(--warn-line); background:var(--warn-soft); padding:10px 14px; font-size:.92rem}
+.cmd pre{margin:0; background:var(--code-bg); color:var(--code-ink); font-family:var(--f-mono); font-size:.8rem; padding:9px 12px; overflow-x:auto; border-radius:3px}
+.tip{border:1px solid var(--warn-line); background:var(--warn-soft); padding:10px 14px; font-size:.92rem; border-radius:4px}
+button.copy-mini{font-size:.72rem; padding:3px 8px; border-width:1px; border-radius:3px; flex:none}
+button.copy-block{width:100%; font-size:.82rem; padding:7px 10px}
+details.rules-box{border:1px solid var(--line); border-radius:4px; background:var(--card); padding:10px 14px}
+details.rules-box summary{cursor:pointer; font-weight:700; color:var(--link); font-size:.94rem}
+details.rules-box .rules-inner{display:flex; flex-direction:column; gap:14px; margin-top:12px}
 
 .mission{border:1px solid var(--line); border-top:3px solid var(--green-800); background:var(--card); padding:16px; display:flex; flex-direction:column; gap:12px}
 .mission.done{border-color:var(--ok); border-top-color:var(--ok); box-shadow:0 0 0 2px var(--ok-soft)}
@@ -196,7 +202,7 @@ button:disabled{opacity:.5; cursor:wait}
 .fase.encerrado{background:var(--warn-soft); color:var(--ink); border-color:var(--warn-line)}
 .teamname{font-weight:800; font-size:1.1rem; overflow-wrap:anywhere}
 .pin{font-size:.78rem; color:var(--muted)}
-.pin b{font-family:var(--f-mono); font-size:.95rem; color:var(--ink); letter-spacing:.08em}
+.pin b{font-family:var(--f-mono); font-size:1.08rem; color:var(--ink); letter-spacing:.08em}
 .team-msg{font-size:.82rem; color:var(--muted)}
 .team-msg:empty{display:none}
 .linkbtn{border:0; padding:0; background:none; color:var(--muted); font-size:.78rem; font-weight:600; text-decoration:underline; align-self:flex-start}
@@ -254,14 +260,6 @@ button:disabled{opacity:.5; cursor:wait}
   <div class="layout">
 
     <aside class="sidebar">
-      <div class="portlet nav-portlet">
-        <h2>Atalhos</h2>
-        <ul>
-          <li><a href="#como-funciona">Como funciona</a></li>
-          <li><a href="#missoes">Missões (SQL)</a></li>
-          <li><a href="#misterio">Mistério final</a></li>
-        </ul>
-      </div>
       <div class="portlet team">
         <h2>Placar da equipe</h2>
         <div class="pad">
@@ -275,6 +273,7 @@ button:disabled{opacity:.5; cursor:wait}
             <details>
               <summary>Já cadastramos</summary>
               <form id="form-entrar" class="stack">
+                <span class="rank">Só usem se abrirem em outro computador.</span>
                 <label class="eyebrow" for="entrar-nome">Nome da equipe</label>
                 <input id="entrar-nome" autocomplete="off" maxlength="30">
                 <label class="eyebrow" for="entrar-pin">PIN</label>
@@ -298,43 +297,49 @@ button:disabled{opacity:.5; cursor:wait}
         <h2>Tabelas do banco</h2>
         <div class="schema" id="schema"></div>
         <p class="loading" id="status">Preparando o banco de dados…</p>
+        <div class="pad" style="padding-top:0">
+          <button type="button" class="copy-block" data-copy-schema>Copiar tabelas para a IA</button>
+        </div>
       </div>
     </aside>
 
     <main>
       <div class="banner">
         <span class="eyebrow" style="color:#d6eedb">Ocorrência na cantina</span>
-        <p>Sexta-feira, no recreio, uma bandeja com 30 coxinhas sumiu da cantina. Para descobrir quem levou, você vai aprender a <span class="hl">fazer perguntas para um banco de dados</span> usando SQL.</p>
+        <p>Sexta-feira, no recreio, uma bandeja com 30 coxinhas sumiu da cantina. Para descobrir quem levou, vocês vão <span class="hl">fazer perguntas para um banco de dados</span> usando SQL.</p>
       </div>
 
       <section id="como-funciona">
-        <div class="boxtitle"><h2>Como vai funcionar</h2><span class="eyebrow">Antes de começar</span></div>
-        <p>O mistério é o jogo. O prêmio de verdade é aprender a:</p>
-        <div class="goals">
-          <div class="goal-card"><b>Trabalhar em equipe</b><span>Dividir tarefas: quem escreve o comando, quem confere o resultado, quem anota as pistas.</span></div>
-          <div class="goal-card"><b>Tomar decisões</b><span>Escolher juntos qual missão fazer e quando vale a pena tentar de outro jeito.</span></div>
-          <div class="goal-card"><b>Pedir melhor para a IA</b><span>Um pedido claro traz o comando certo de primeira, sem ficar indo e voltando.</span></div>
-          <div class="goal-card"><b>Entender a resposta</b><span>Copiar o comando não basta. A equipe precisa saber explicar o que cada parte faz.</span></div>
-        </div>
+        <div class="boxtitle"><h2>Como vai funcionar</h2><span class="eyebrow">Passo a passo</span></div>
         <ol class="steps">
-          <li><div><b>Sorteio das equipes</b><span>As equipes são sorteadas na hora. Cada equipe usa um computador e cadastra o nome no placar, na coluna ao lado. Anotem o PIN que aparecer.</span></div></li>
-          <li><div><b>Explicação antes de começar</b><span>Os monitores explicam banco de dados e SQL. Dá para tirar dúvidas com eles durante o desafio.</span></div></li>
-          <li><div><b>Missões valem pontos</b><span>Cada missão cumprida soma pontos no placar. Ver a resposta pronta zera os pontos daquela missão.</span></div></li>
-          <li><div><b>Os pontos definem a equipe campeã</b><span>Os pontos vão direto para o ranking ao vivo, que aparece no projetor. O placar fecha às 21:00 e quem tiver mais pontos vence.</span></div></li>
+          <li><div><b>1. Cadastrem a equipe ao lado</b><span>Coloquem o nome da equipe no <b>Placar da equipe</b> e anotem o PIN de 4 números.</span></div></li>
+          <li><div><b>2. Resolvam as missões em SQL</b><span>Cada missão certa soma pontos no placar ao vivo. Dica é grátis; ver a resposta pronta zera a missão.</span></div></li>
+          <li><div><b>3. Descubram quem pegou as coxinhas</b><span>Juntem as pistas até as <b>21:00</b>. A equipe com mais pontos vence!</span></div></li>
         </ol>
-        <div class="scroll">
-          <table class="ptable">
-            <thead><tr><th>O que vale ponto</th><th>Pontos</th></tr></thead>
-            <tbody>
-              <tr><td>Missões 1 a 8 (principais)</td><td>5 a 20 cada · 100 no total</td></tr>
-              <tr><td>Missão 9 (plus, para quem terminar as principais)</td><td>20</td></tr>
-              <tr><td>Resolver o mistério das coxinhas</td><td>50</td></tr>
-              <tr><td>Primeira equipe a resolver o mistério (o placar descobre sozinho)</td><td>+20</td></tr>
-              <tr class="sub"><td>Cada acusação errada no mistério</td><td>−10</td></tr>
-              <tr class="sub"><td>Ver a resposta de uma missão antes de cumprir</td><td>missão vale 0</td></tr>
-            </tbody>
-          </table>
-        </div>
+        <details class="rules-box">
+          <summary>Ver tabela de pontos e objetivos da aula</summary>
+          <div class="rules-inner">
+            <div class="goals">
+              <div class="goal-card"><b>Trabalhar em equipe</b><span>Dividir tarefas: quem escreve o comando, quem confere o resultado, quem anota as pistas.</span></div>
+              <div class="goal-card"><b>Tomar decisões</b><span>Escolher juntos qual missão fazer e quando vale a pena tentar de outro jeito.</span></div>
+              <div class="goal-card"><b>Pedir melhor para a IA</b><span>Um pedido claro traz o comando certo de primeira, sem ficar indo e voltando.</span></div>
+              <div class="goal-card"><b>Entender a resposta</b><span>Copiar o comando não basta. A equipe precisa saber explicar o que cada parte faz.</span></div>
+            </div>
+            <div class="scroll">
+              <table class="ptable">
+                <thead><tr><th>O que vale ponto</th><th>Pontos</th></tr></thead>
+                <tbody>
+                  <tr><td>Missões 1 a 8 (principais)</td><td>5 a 20 cada · 100 no total</td></tr>
+                  <tr><td>Missão 9 (plus, para quem terminar as principais)</td><td>20</td></tr>
+                  <tr><td>Resolver o mistério das coxinhas</td><td>50</td></tr>
+                  <tr><td>Primeira equipe a resolver o mistério (o placar descobre sozinho)</td><td>+20</td></tr>
+                  <tr class="sub"><td>Cada acusação errada no mistério</td><td>−10</td></tr>
+                  <tr class="sub"><td>Ver a resposta de uma missão antes de cumprir</td><td>missão vale 0</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
       </section>
 
       <section id="conceito">
@@ -377,6 +382,7 @@ ORDER BY idade DESC;</pre></div>
 WHERE nome LIKE 'A%';</pre></div>
           <div class="cmd"><span class="kw">&gt; &lt; =</span><span class="pt">Maior, menor, igual. Também vale <code>&gt;=</code> e <code>&lt;=</code>.</span><pre>SELECT * FROM alunos
 WHERE idade &gt;= 15;</pre></div>
+          <div class="cmd"><span class="kw">INSERT INTO</span><span class="pt"><b>Adicione</b> uma nova linha na tabela.</span><pre>INSERT INTO alunos VALUES (21, 'Ana', '9A', 14, 'pastel', 'azul');</pre></div>
         </div>
         <p class="tip">Termine cada pergunta com <code>;</code>. Maiúscula ou minúscula nos comandos tanto faz, mas dentro das aspas faz diferença: <code>'9B'</code> é diferente de <code>'9b'</code>.</p>
       </section>
@@ -397,15 +403,20 @@ WHERE idade &gt;= 15;</pre></div>
             <small><b>O que acontece:</b> a IA acerta de primeira e ainda explica, então a equipe aprende enquanto faz.</small>
           </div>
         </div>
+        <div class="actions">
+          <button type="button" data-copy-schema>Copiar tabelas para colar na IA</button>
+          <span class="kbd-hint">Copia o nome das 3 tabelas e todas as colunas prontos para o chat da IA.</span>
+        </div>
         <p class="tip"><b>Regra de ouro:</b> sempre testem o comando da IA no botão <b>Rodar</b>. Se der erro, mostrem a mensagem de erro para a IA em vez de pedir tudo de novo.</p>
       </section>
 
       <section id="missoes">
         <div class="boxtitle"><h2>Missões</h2><span class="eyebrow">Parte 4 · Cada missão cumprida vale pontos</span></div>
-        <p>Escrevam o comando no quadro escuro e cliquem em <b>Rodar</b>. Quando a resposta estiver certa, a missão fica verde e os pontos entram no placar. Podem errar à vontade: o banco volta ao normal a cada vez que vocês rodam. As tabelas e colunas estão na coluna ao lado.</p>
+        <p>Escrevam o comando no quadro escuro e cliquem em <b>Rodar</b>. Quando a resposta estiver certa, a missão fica verde e os pontos entram no placar. Podem errar à vontade: o banco volta ao normal a cada vez que vocês rodam.</p>
+        <div class="msg almost" id="aviso-sem-equipe"><b>Antes de começar:</b> cadastrem o nome da equipe no <b>Placar da equipe</b> (coluna ao lado) para os pontos serem salvos!</div>
         <ul class="tips">
           <li><b>Uma missão por vez</b>Peçam, testem no Rodar e só então passem para a próxima.</li>
-          <li><b>Mostrem as tabelas para a IA</b>Copiem os nomes das colunas da coluna ao lado para dentro do pedido.</li>
+          <li><b>Mostrem as tabelas para a IA</b>Cliquem em "Copiar tabelas para a IA" na coluna ao lado para mandar tudo certinho.</li>
           <li><b>Dica é de graça</b>O botão Dica não tira ponto. Ver a resposta tira.</li>
           <li><b>Cada um com sua conta de IA</b>Revezar contas gratuitas dá mais mensagens para a equipe.</li>
         </ul>
@@ -433,7 +444,7 @@ WHERE idade &gt;= 15;</pre></div>
           </div>
           <form class="accuse" id="accuse">
             <label for="suspect" class="goal" style="flex-basis:100%">Quem levou as coxinhas?</label>
-            <input id="suspect" autocomplete="off" placeholder="Nome do aluno">
+            <input id="suspect" autocomplete="off" placeholder="Digite o nome do aluno (não o id)">
             <button class="run" type="submit">Acusar</button>
           </form>
           <div id="verdict"></div>
@@ -661,6 +672,8 @@ function updateProgress(){
     : `Placar encerrado às ${horaBR(SERVIDOR.fecha)}. As missões ainda funcionam, mas não valem pontos.`;
   document.getElementById('sem-equipe').hidden = !!equipe;
   document.getElementById('com-equipe').hidden = !equipe;
+  const avisoSemEq = document.getElementById('aviso-sem-equipe');
+  if (avisoSemEq) avisoSemEq.hidden = !!equipe;
   const s = (equipe && estado) || VAZIO;
   if (equipe) {
     document.getElementById('team-label').textContent = equipe.nome;
@@ -841,7 +854,54 @@ function buildCase(){
   });
 }
 
-buildSchema(); buildMissions(); buildCase(); setupTeam(); updateProgress(); boot();
+function copiarTexto(texto, btn, textoOk){
+  const orig = btn.dataset.orig || (btn.dataset.orig = btn.textContent);
+  const confirmar = () => {
+    btn.textContent = textoOk || 'Copiado!';
+    clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(() => { btn.textContent = orig; }, 2000);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(confirmar).catch(() => copiarFallback(texto, confirmar));
+    return;
+  }
+  copiarFallback(texto, confirmar);
+}
+
+function copiarFallback(texto, done){
+  const ta = document.createElement('textarea');
+  ta.value = texto;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); done(); } catch(e) {}
+  ta.remove();
+}
+
+function setupCopyButtons(){
+  const esquema = 'Tenho um banco SQLite com estas 3 tabelas:\n' +
+    TABLE_INFO.map(t => `- ${t.name} (${t.cols.join(', ')})`).join('\n');
+  document.querySelectorAll('[data-copy-schema]').forEach(btn => {
+    btn.addEventListener('click', () => copiarTexto(esquema, btn, 'Copiado! Cole na IA'));
+  });
+  document.querySelectorAll('.kit .cmd').forEach(card => {
+    const kw = card.querySelector('.kw');
+    const pre = card.querySelector('pre');
+    if (!kw || !pre) return;
+    const top = document.createElement('div');
+    top.className = 'cmd-top';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'copy-mini';
+    btn.textContent = 'Copiar';
+    btn.addEventListener('click', () => copiarTexto(pre.textContent, btn, 'Copiado!'));
+    kw.replaceWith(top);
+    top.append(kw, btn);
+  });
+}
+
+buildSchema(); setupCopyButtons(); buildMissions(); buildCase(); setupTeam(); updateProgress(); boot();
 </script>
 </body>
 </html>
