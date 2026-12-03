@@ -61,10 +61,19 @@ p code, li code, .tip code{background:var(--chip); color:var(--link); padding:.0
 .mast-right .links{display:flex; gap:16px; text-transform:uppercase}
 .stamp{font-weight:800; color:var(--red); border:3px solid var(--red); padding:2px 10px; border-radius:4px; transform:rotate(-3deg); display:inline-block; font-size:.85rem; letter-spacing:.06em; background:var(--card)}
 .globalnav{position:sticky; top:0; z-index:100; background:var(--green-900); border-top:1px solid #1f6a2c; box-shadow:0 2px 8px rgba(0,0,0,.22)}
-.globalnav ul{list-style:none; margin:0; padding:0; display:flex; justify-content:flex-start; overflow-x:auto}
-.globalnav li + li{border-left:1px solid #2a6a35}
-.globalnav a{display:block; color:#fff; text-decoration:none; font-size:.84rem; font-weight:600; padding:10px 16px; white-space:nowrap}
-.globalnav a:hover{background:var(--green-700)}
+.globalnav .tablist{display:flex; justify-content:flex-start; overflow-x:auto}
+.globalnav .tab-btn{border:0; border-radius:0; border-right:1px solid #2a6a35; background:transparent; color:#e6f1e9; font-size:.88rem; font-weight:700; padding:11px 18px; white-space:nowrap; display:flex; align-items:center; gap:8px}
+.globalnav .tab-btn:first-child{border-left:1px solid #2a6a35}
+.globalnav .tab-btn:hover{background:rgba(255,255,255,.08); filter:none}
+.globalnav .tab-btn.active{background:var(--green-700); color:#fff; box-shadow:inset 0 -3px 0 #fff}
+.tab-badge{font-family:var(--f-mono); font-size:.74rem; background:rgba(0,0,0,.28); padding:1px 7px; border-radius:99px}
+.tab-panel{display:flex; flex-direction:column; gap:28px}
+.tab-cta{display:flex; justify-content:flex-end; padding-top:4px}
+.tab-cta button{font-size:1rem; padding:11px 22px; border-radius:4px}
+.cheat-list{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:8px; margin-top:10px}
+.cheat-item{border:1px solid var(--line); border-radius:3px; padding:8px 10px; background:var(--surface); font-size:.82rem; display:flex; flex-direction:column; gap:4px}
+.cheat-item code{font-family:var(--f-mono); font-weight:700; color:var(--link); background:none; padding:0}
+.cheat-item pre{margin:0; font-family:var(--f-mono); font-size:.76rem; color:var(--ink); white-space:pre-wrap; word-break:break-word}
 
 /* CORPO */
 .layout{display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; align-items:start; padding-top:24px; padding-bottom:44px}
@@ -217,7 +226,7 @@ button:disabled{opacity:.5; cursor:wait}
   .layout{grid-template-columns:minmax(0,1fr)}
   .sidebar{position:static; max-height:none; overflow-y:visible; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:14px}
   .sidebar .nav-portlet{display:none}
-  .globalnav ul{justify-content:flex-start}
+  .globalnav .tablist{justify-content:flex-start}
   .mast-right{align-items:flex-start}
 }
 @media (max-width:640px){ .vs,.goals,.tips{grid-template-columns:minmax(0,1fr)} }
@@ -229,7 +238,7 @@ button:disabled{opacity:.5; cursor:wait}
   <div class="inner">
     <div class="brand">
       <nav class="skip" aria-label="Atalhos">
-        <a href="#conceito">Ir para o conteúdo<span>1</span></a>
+        <a href="#comecar">Ir para o guia<span>1</span></a>
         <a href="#missoes">Ir para as missões<span>2</span></a>
         <a href="#misterio">Ir para o mistério<span>3</span></a>
       </nav>
@@ -243,16 +252,13 @@ button:disabled{opacity:.5; cursor:wait}
     </div>
   </div>
 </header>
-<nav class="globalnav" aria-label="Menu principal">
+<nav class="globalnav" aria-label="Etapas da aula">
   <div class="inner">
-    <ul>
-      <li><a href="#como-funciona">Como funciona</a></li>
-      <li><a href="#conceito">O que é</a></li>
-      <li><a href="#kit">Kit SQL</a></li>
-      <li><a href="#ia">Usando a IA</a></li>
-      <li><a href="#missoes">Missões</a></li>
-      <li><a href="#misterio">Mistério</a></li>
-    </ul>
+    <div class="tablist" role="tablist">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="comecar">1. Começar e Guia</button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="missoes">2. Missões <span class="tab-badge" id="tab-missoes-count">0/9</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="misterio">3. Mistério final</button>
+    </div>
   </div>
 </nav>
 
@@ -304,152 +310,155 @@ button:disabled{opacity:.5; cursor:wait}
     </aside>
 
     <main>
-      <div class="banner">
-        <span class="eyebrow" style="color:#d6eedb">Ocorrência na cantina</span>
-        <p>Sexta-feira, no recreio, uma bandeja com 30 coxinhas sumiu da cantina. Para descobrir quem levou, vocês vão <span class="hl">fazer perguntas para um banco de dados</span> usando SQL.</p>
-      </div>
+      <div class="tab-panel" id="tab-comecar" role="tabpanel">
+        <div class="banner">
+          <span class="eyebrow" style="color:#d6eedb">Ocorrência na cantina</span>
+          <p>Sexta-feira, no recreio, uma bandeja com 30 coxinhas sumiu da cantina. Para descobrir quem levou, vocês vão <span class="hl">fazer perguntas para o banco de dados</span> usando SQL.</p>
+        </div>
 
-      <section id="como-funciona">
-        <div class="boxtitle"><h2>Como vai funcionar</h2><span class="eyebrow">Passo a passo</span></div>
-        <ol class="steps">
-          <li><div><b>1. Cadastrem a equipe ao lado</b><span>Coloquem o nome da equipe no <b>Placar da equipe</b> e anotem o PIN de 4 números.</span></div></li>
-          <li><div><b>2. Resolvam as missões em SQL</b><span>Cada missão certa soma pontos no placar ao vivo. Dica é grátis; ver a resposta pronta zera a missão.</span></div></li>
-          <li><div><b>3. Descubram quem pegou as coxinhas</b><span>Juntem as pistas até as <b>21:00</b>. A equipe com mais pontos vence!</span></div></li>
-        </ol>
-        <details class="rules-box">
-          <summary>Ver tabela de pontos e objetivos da aula</summary>
-          <div class="rules-inner">
-            <div class="goals">
-              <div class="goal-card"><b>Trabalhar em equipe</b><span>Dividir tarefas: quem escreve o comando, quem confere o resultado, quem anota as pistas.</span></div>
-              <div class="goal-card"><b>Tomar decisões</b><span>Escolher juntos qual missão fazer e quando vale a pena tentar de outro jeito.</span></div>
-              <div class="goal-card"><b>Pedir melhor para a IA</b><span>Um pedido claro traz o comando certo de primeira, sem ficar indo e voltando.</span></div>
-              <div class="goal-card"><b>Entender a resposta</b><span>Copiar o comando não basta. A equipe precisa saber explicar o que cada parte faz.</span></div>
+        <section id="como-funciona">
+          <div class="boxtitle"><h2>Como vai funcionar</h2><span class="eyebrow">3 passos</span></div>
+          <ol class="steps">
+            <li><div><b>Cadastrem a equipe ao lado</b><span>Coloquem o nome da equipe no <b>Placar da equipe</b> e anotem o PIN de 4 números.</span></div></li>
+            <li><div><b>Resolvam as 9 missões na aba Missões</b><span>Cada missão certa soma pontos no placar ao vivo. Dica é grátis; ver a resposta pronta zera a missão.</span></div></li>
+            <li><div><b>Descubram quem pegou as coxinhas até as 21:00</b><span>Juntem as pistas na aba <b>Mistério final</b>. Quem tiver mais pontos vence!</span></div></li>
+          </ol>
+          <details class="rules-box">
+            <summary>Ver tabela de pontos</summary>
+            <div class="rules-inner">
+              <div class="scroll">
+                <table class="ptable">
+                  <thead><tr><th>O que vale ponto</th><th>Pontos</th></tr></thead>
+                  <tbody>
+                    <tr><td>Missões 1 a 8 (principais)</td><td>5 a 20 cada · 100 no total</td></tr>
+                    <tr><td>Missão 9 (plus, para quem terminar as principais)</td><td>20</td></tr>
+                    <tr><td>Resolver o mistério das coxinhas</td><td>50</td></tr>
+                    <tr><td>Primeira equipe a resolver o mistério (o placar descobre sozinho)</td><td>+20</td></tr>
+                    <tr class="sub"><td>Cada acusação errada no mistério</td><td>−10</td></tr>
+                    <tr class="sub"><td>Ver a resposta de uma missão antes de cumprir</td><td>missão vale 0</td></tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
+          </details>
+        </section>
+
+        <section id="conceito">
+          <div class="boxtitle"><h2>O que é um banco de dados</h2><span class="eyebrow">Parte 1</span></div>
+          <p>Redes sociais, jogos e a escola guardam dados em <b>tabelas</b>, parecidas com uma planilha:</p>
+          <div class="anatomy">
+            <span class="eyebrow">Exemplo da tabela <code>alunos</code></span>
             <div class="scroll">
-              <table class="ptable">
-                <thead><tr><th>O que vale ponto</th><th>Pontos</th></tr></thead>
+              <table>
+                <thead><tr><th>id</th><th class="col-hl">nome</th><th>turma</th><th>idade</th><th>lanche_favorito</th></tr></thead>
                 <tbody>
-                  <tr><td>Missões 1 a 8 (principais)</td><td>5 a 20 cada · 100 no total</td></tr>
-                  <tr><td>Missão 9 (plus, para quem terminar as principais)</td><td>20</td></tr>
-                  <tr><td>Resolver o mistério das coxinhas</td><td>50</td></tr>
-                  <tr><td>Primeira equipe a resolver o mistério (o placar descobre sozinho)</td><td>+20</td></tr>
-                  <tr class="sub"><td>Cada acusação errada no mistério</td><td>−10</td></tr>
-                  <tr class="sub"><td>Ver a resposta de uma missão antes de cumprir</td><td>missão vale 0</td></tr>
+                  <tr><td>1</td><td class="col-hl">Ana Beatriz</td><td>9A</td><td>14</td><td>pão de queijo</td></tr>
+                  <tr class="row-hl"><td>2</td><td class="col-hl">Bruno Henrique</td><td>9A</td><td>15</td><td>coxinha</td></tr>
+                  <tr><td>3</td><td class="col-hl">Camila Rocha</td><td>9A</td><td>14</td><td>salada de frutas</td></tr>
                 </tbody>
               </table>
             </div>
+            <div class="legend">
+              <div><span class="sw" style="background:color-mix(in srgb, var(--marker) 45%, transparent)"></span><span><b>Coluna</b>: um tipo de dado (ex.: nome).</span></div>
+              <div><span class="sw" style="background:color-mix(in srgb, var(--green-500) 20%, transparent)"></span><span><b>Linha</b>: todos os dados de uma pessoa.</span></div>
+              <div><span class="sw" style="background:var(--green-800)"></span><span><b>id</b>: número único de cada aluno.</span></div>
+            </div>
           </div>
-        </details>
-      </section>
+        </section>
 
-      <section id="conceito">
-        <div class="boxtitle"><h2>O que é um banco de dados</h2><span class="eyebrow">Parte 1</span></div>
-        <p>O Instagram guarda seus seguidores, o jogo guarda seu nível, a escola guarda suas notas. Tudo isso fica em <b>bancos de dados</b>. Dentro deles as informações ficam em <b>tabelas</b>, parecidas com uma planilha.</p>
-        <div class="anatomy">
-          <span class="eyebrow">Um pedaço da tabela <code>alunos</code></span>
-          <div class="scroll">
-            <table>
-              <thead><tr><th>id</th><th class="col-hl">nome</th><th>turma</th><th>idade</th><th>lanche_favorito</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td class="col-hl">Ana Beatriz</td><td>9A</td><td>14</td><td>pão de queijo</td></tr>
-                <tr class="row-hl"><td>2</td><td class="col-hl">Bruno Henrique</td><td>9A</td><td>15</td><td>coxinha</td></tr>
-                <tr><td>3</td><td class="col-hl">Camila Rocha</td><td>9A</td><td>14</td><td>salada de frutas</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="legend">
-            <div><span class="sw" style="background:color-mix(in srgb, var(--marker) 45%, transparent)"></span><span><b>Coluna</b>: um tipo de informação (o nome de todo mundo).</span></div>
-            <div><span class="sw" style="background:color-mix(in srgb, var(--green-500) 20%, transparent)"></span><span><b>Linha</b> (ou registro): tudo sobre uma pessoa.</span></div>
-            <div><span class="sw" style="background:var(--green-800)"></span><span><b>id</b>: o número de chamada. Nunca se repete, igual ao seu CPF.</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section id="kit">
-        <div class="boxtitle"><h2>Kit do detetive: SQL</h2><span class="eyebrow">Parte 2</span></div>
-        <p>SQL é a língua para conversar com o banco. Ela é em inglês, mas dá para ler como português:</p>
-        <div class="kit">
-          <div class="cmd"><span class="kw">SELECT … FROM …</span><span class="pt"><b>Mostre</b> estas colunas <b>da tabela</b>…</span><pre>SELECT nome, turma FROM alunos;</pre></div>
-          <div class="cmd"><span class="kw">*</span><span class="pt">Asterisco quer dizer <b>todas as colunas</b>.</span><pre>SELECT * FROM alunos;</pre></div>
-          <div class="cmd"><span class="kw">WHERE</span><span class="pt"><b>Onde</b>… (o filtro). Texto vai entre aspas simples.</span><pre>SELECT * FROM alunos
+        <section id="kit">
+          <div class="boxtitle"><h2>Kit do detetive: SQL</h2><span class="eyebrow">Parte 2</span></div>
+          <p>SQL é a língua para conversar com o banco. Dá para ler quase como português:</p>
+          <div class="kit">
+            <div class="cmd"><span class="kw">SELECT … FROM …</span><span class="pt"><b>Mostre</b> estas colunas <b>da tabela</b>…</span><pre>SELECT nome, turma FROM alunos;</pre></div>
+            <div class="cmd"><span class="kw">*</span><span class="pt">Asterisco quer dizer <b>todas as colunas</b>.</span><pre>SELECT * FROM alunos;</pre></div>
+            <div class="cmd"><span class="kw">WHERE</span><span class="pt"><b>Onde</b>… (o filtro). Texto vai entre aspas simples.</span><pre>SELECT * FROM alunos
 WHERE turma = '9B';</pre></div>
-          <div class="cmd"><span class="kw">AND / OR</span><span class="pt"><b>E</b> (as duas coisas) / <b>OU</b> (qualquer uma).</span><pre>SELECT * FROM alunos
+            <div class="cmd"><span class="kw">AND / OR</span><span class="pt"><b>E</b> (as duas coisas) / <b>OU</b> (qualquer uma).</span><pre>SELECT * FROM alunos
 WHERE turma = '9A' AND idade = 15;</pre></div>
-          <div class="cmd"><span class="kw">ORDER BY</span><span class="pt"><b>Ordene por</b>… Use <code>DESC</code> para inverter.</span><pre>SELECT * FROM alunos
+            <div class="cmd"><span class="kw">ORDER BY</span><span class="pt"><b>Ordene por</b>… Use <code>DESC</code> para inverter.</span><pre>SELECT * FROM alunos
 ORDER BY idade DESC;</pre></div>
-          <div class="cmd"><span class="kw">COUNT(*)</span><span class="pt"><b>Conte</b> quantas linhas apareceram.</span><pre>SELECT COUNT(*) FROM alunos;</pre></div>
-          <div class="cmd"><span class="kw">LIKE</span><span class="pt"><b>Parecido com</b>… O <code>%</code> quer dizer "qualquer coisa".</span><pre>SELECT * FROM alunos
+            <div class="cmd"><span class="kw">COUNT(*)</span><span class="pt"><b>Conte</b> quantas linhas apareceram.</span><pre>SELECT COUNT(*) FROM alunos;</pre></div>
+            <div class="cmd"><span class="kw">LIKE</span><span class="pt"><b>Parecido com</b>… O <code>%</code> quer dizer "qualquer coisa".</span><pre>SELECT * FROM alunos
 WHERE nome LIKE 'A%';</pre></div>
-          <div class="cmd"><span class="kw">&gt; &lt; =</span><span class="pt">Maior, menor, igual. Também vale <code>&gt;=</code> e <code>&lt;=</code>.</span><pre>SELECT * FROM alunos
+            <div class="cmd"><span class="kw">&gt; &lt; =</span><span class="pt">Maior, menor, igual. Também vale <code>&gt;=</code> e <code>&lt;=</code>.</span><pre>SELECT * FROM alunos
 WHERE idade &gt;= 15;</pre></div>
-          <div class="cmd"><span class="kw">INSERT INTO</span><span class="pt"><b>Adicione</b> uma nova linha na tabela.</span><pre>INSERT INTO alunos VALUES (21, 'Ana', '9A', 14, 'pastel', 'azul');</pre></div>
-        </div>
-        <p class="tip">Termine cada pergunta com <code>;</code>. Maiúscula ou minúscula nos comandos tanto faz, mas dentro das aspas faz diferença: <code>'9B'</code> é diferente de <code>'9b'</code>.</p>
-      </section>
-
-      <section id="ia">
-        <div class="boxtitle"><h2>Pedindo ajuda à IA</h2><span class="eyebrow">Parte 3 · Pedido vago × pedido claro</span></div>
-        <p>Vocês podem usar o Claude, o ChatGPT ou o Gemini para ajudar a escrever os comandos. Mas a IA não sabe quais tabelas e colunas existem no nosso banco. Quem explica isso é a equipe.</p>
-        <div class="vs">
-          <div class="bad">
-            <span class="tag">✕ Pedido vago</span>
-            <blockquote>"faz um select dos alunos"</blockquote>
-            <small><b>O que acontece:</b> a IA inventa nomes de tabela e coluna que não existem aqui. O comando dá erro e a equipe gasta mensagens tentando consertar.</small>
+            <div class="cmd"><span class="kw">INSERT INTO</span><span class="pt"><b>Adicione</b> uma nova linha na tabela.</span><pre>INSERT INTO alunos VALUES (21, 'Ana', '9A', 14, 'pastel', 'azul');</pre></div>
           </div>
-          <div class="good">
-            <span class="tag">✓ Pedido claro</span>
-            <blockquote><mark class="m1">Tenho uma tabela chamada alunos com as colunas id, nome, turma, idade, lanche_favorito e cor_mochila.</mark> <mark class="m2">Quero ver só os alunos do 9B com mochila vermelha.</mark> <mark class="m3">O banco é SQLite.</mark> <mark class="m4">Me explique cada parte do comando em português simples.</mark></blockquote>
-            <div class="chips"><span class="m1">O que eu tenho</span><span class="m2">O que eu quero</span><span class="m3">O material</span><span class="m4">Como quero a resposta</span></div>
-            <small><b>O que acontece:</b> a IA acerta de primeira e ainda explica, então a equipe aprende enquanto faz.</small>
-          </div>
-        </div>
-        <div class="actions">
-          <button type="button" data-copy-schema>Copiar tabelas para colar na IA</button>
-          <span class="kbd-hint">Copia o nome das 3 tabelas e todas as colunas prontos para o chat da IA.</span>
-        </div>
-        <p class="tip"><b>Regra de ouro:</b> sempre testem o comando da IA no botão <b>Rodar</b>. Se der erro, mostrem a mensagem de erro para a IA em vez de pedir tudo de novo.</p>
-      </section>
+          <p class="tip">Termine cada pergunta com <code>;</code>. Dentro das aspas simples, maiúscula faz diferença: <code>'9B'</code> ≠ <code>'9b'</code>.</p>
+        </section>
 
-      <section id="missoes">
-        <div class="boxtitle"><h2>Missões</h2><span class="eyebrow">Parte 4 · Cada missão cumprida vale pontos</span></div>
-        <p>Escrevam o comando no quadro escuro e cliquem em <b>Rodar</b>. Quando a resposta estiver certa, a missão fica verde e os pontos entram no placar. Podem errar à vontade: o banco volta ao normal a cada vez que vocês rodam.</p>
-        <div class="msg almost" id="aviso-sem-equipe"><b>Antes de começar:</b> cadastrem o nome da equipe no <b>Placar da equipe</b> (coluna ao lado) para os pontos serem salvos!</div>
-        <ul class="tips">
-          <li><b>Uma missão por vez</b>Peçam, testem no Rodar e só então passem para a próxima.</li>
-          <li><b>Mostrem as tabelas para a IA</b>Cliquem em "Copiar tabelas para a IA" na coluna ao lado para mandar tudo certinho.</li>
-          <li><b>Dica é de graça</b>O botão Dica não tira ponto. Ver a resposta tira.</li>
-          <li><b>Cada um com sua conta de IA</b>Revezar contas gratuitas dá mais mensagens para a equipe.</li>
-        </ul>
-        <div id="missions" style="display:flex;flex-direction:column;gap:16px"></div>
-      </section>
-
-      <section id="misterio">
-        <div class="boxtitle"><h2>O sumiço das coxinhas</h2><span class="eyebrow">Parte 5 · Desafio final · 50 pontos</span></div>
-        <div class="case">
-          <p>A bandeja sumiu na <b>sexta</b>, durante o recreio, entre <b>10:00</b> e <b>10:20</b>. Usem tudo o que aprenderam para encontrar quem levou. Ninguém vai dar a resposta: o banco tem todas as pistas. <b>Cada acusação errada tira 10 pontos</b>, então só acusem quando a equipe tiver certeza.</p>
-          <ol>
-            <li>Leia o que as testemunhas disseram na tabela <code>depoimentos</code>.
-              <details><summary>Dica</summary><p>Mostre todas as colunas da tabela <code>depoimentos</code>.</p></details></li>
-            <li>Use as pistas para filtrar a tabela <code>alunos</code>. Fique com poucos suspeitos e anote o <code>id</code> deles.
-              <details><summary>Dica</summary><p>Você vai precisar de <code>WHERE</code> com <code>AND</code>. Olhe as colunas <code>turma</code> e <code>cor_mochila</code>.</p></details></li>
-            <li>Descubra quem passou na catraca da cantina na hora do sumiço, na tabela <code>registros_cantina</code>.
-              <details><summary>Dica</summary><p>Filtre pelo <code>dia</code> e pelo <code>horario</code>. Dá para usar <code>horario &gt;= '10:00' AND horario &lt;= '10:20'</code>.</p></details></li>
-            <li>Compare os <code>id</code> das duas listas. Quem aparece nas duas?</li>
-          </ol>
-          <div class="editor">
-            <label class="eyebrow" for="sql-case">Mesa de investigação</label>
-            <textarea id="sql-case" spellcheck="false" placeholder="Escreva sua consulta aqui…"></textarea>
-            <div class="actions"><button class="run" id="run-case" disabled>Rodar</button><span class="kbd-hint">ou Ctrl + Enter</span></div>
-            <div class="out" id="out-case"></div>
+        <section id="ia">
+          <div class="boxtitle"><h2>Pedindo ajuda à IA</h2><span class="eyebrow">Parte 3</span></div>
+          <p>Se usar ChatGPT, Gemini ou Claude, diga quais tabelas e colunas existem — senão a IA inventa nomes errados:</p>
+          <div class="vs">
+            <div class="bad">
+              <span class="tag">✕ Pedido ruim</span>
+              <blockquote>"faz um select dos alunos"</blockquote>
+              <small>A IA não sabe as colunas do banco e o comando dá erro.</small>
+            </div>
+            <div class="good">
+              <span class="tag">✓ Pedido bom</span>
+              <blockquote>"Tenho uma tabela <b>alunos</b> (id, nome, turma, idade, lanche_favorito, cor_mochila) em SQLite. Quero ver só os alunos do 9B com mochila vermelha."</blockquote>
+              <small>A IA acerta de primeira. Depois, sempre teste no botão <b>Rodar</b>.</small>
+            </div>
           </div>
-          <form class="accuse" id="accuse">
-            <label for="suspect" class="goal" style="flex-basis:100%">Quem levou as coxinhas?</label>
-            <input id="suspect" autocomplete="off" placeholder="Digite o nome do aluno (não o id)">
-            <button class="run" type="submit">Acusar</button>
-          </form>
-          <div id="verdict"></div>
+          <div class="actions">
+            <button type="button" data-copy-schema>Copiar tabelas para colar na IA</button>
+            <span class="kbd-hint">Copia as 3 tabelas e colunas prontas para o chat da IA.</span>
+          </div>
+        </section>
+
+        <div class="tab-cta">
+          <button type="button" class="run" data-go-tab="missoes">Começar as Missões →</button>
         </div>
-      </section>
+      </div>
+
+      <div class="tab-panel" id="tab-missoes" role="tabpanel" hidden>
+        <section id="missoes">
+          <div class="boxtitle"><h2>Missões SQL</h2><span class="eyebrow" id="missoes-sub">0 de 9 cumpridas</span></div>
+          <p>Escrevam o comando no quadro escuro e cliquem em <b>Rodar</b>. Podem errar à vontade: o banco volta ao normal a cada tentativa.</p>
+          <div class="msg almost" id="aviso-sem-equipe"><b>Antes de começar:</b> cadastrem o nome da equipe no <b>Placar da equipe</b> (coluna ao lado) para os pontos serem salvos!</div>
+          <details class="rules-box">
+            <summary>Abrir cola rápida de SQL</summary>
+            <div id="cheat-list" class="cheat-list"></div>
+          </details>
+          <div id="missions" style="display:flex;flex-direction:column;gap:16px"></div>
+        </section>
+        <div class="tab-cta">
+          <button type="button" class="run" data-go-tab="misterio">Ir para o Mistério final →</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-misterio" role="tabpanel" hidden>
+        <section id="misterio">
+          <div class="boxtitle"><h2>O sumiço das coxinhas</h2><span class="eyebrow">Desafio final · 50 pontos</span></div>
+          <div class="case">
+            <p>A bandeja sumiu na <b>sexta</b>, durante o recreio, entre <b>10:00</b> e <b>10:20</b>. Usem o banco para descobrir quem levou. <b>Cada acusação errada tira 10 pontos</b>, então só acusem quando tiverem certeza.</p>
+            <ol>
+              <li>Leia o que as testemunhas disseram na tabela <code>depoimentos</code>.
+                <details><summary>Dica</summary><p>Mostre todas as colunas da tabela <code>depoimentos</code>.</p></details></li>
+              <li>Use as pistas para filtrar a tabela <code>alunos</code> e anote o <code>id</code> dos suspeitos.
+                <details><summary>Dica</summary><p>Use <code>WHERE</code> com <code>AND</code> nas colunas <code>turma</code> e <code>cor_mochila</code>.</p></details></li>
+              <li>Veja quem passou na catraca da cantina na hora do sumiço em <code>registros_cantina</code>.
+                <details><summary>Dica</summary><p>Filtre por <code>dia</code> e <code>horario &gt;= '10:00' AND horario &lt;= '10:20'</code>.</p></details></li>
+              <li>Compare os <code>id</code> das duas listas. Quem aparece nas duas?</li>
+            </ol>
+            <div class="editor">
+              <label class="eyebrow" for="sql-case">Mesa de investigação</label>
+              <textarea id="sql-case" spellcheck="false" placeholder="Escreva sua consulta aqui…"></textarea>
+              <div class="actions"><button class="run" id="run-case" disabled>Rodar</button><span class="kbd-hint">ou Ctrl + Enter</span></div>
+              <div class="out" id="out-case"></div>
+            </div>
+            <form class="accuse" id="accuse">
+              <label for="suspect" class="goal" style="flex-basis:100%">Quem levou as coxinhas?</label>
+              <input id="suspect" autocomplete="off" placeholder="Digite o nome do aluno (não o id)">
+              <button class="run" type="submit">Acusar</button>
+            </form>
+            <div id="verdict"></div>
+          </div>
+        </section>
+      </div>
     </main>
   </div>
 </div>
@@ -698,6 +707,10 @@ function updateProgress(){
     card.classList.toggle('revealed', seen);
     card.querySelector('.pts').textContent = seen ? '0 pts · resposta vista' : done ? `+${m.pts} pts` : `${m.pts} pts`;
   });
+  const tabCount = document.getElementById('tab-missoes-count');
+  if (tabCount) tabCount.textContent = `${s.missoes.length}/${MISSIONS.length}`;
+  const missoesSub = document.getElementById('missoes-sub');
+  if (missoesSub) missoesSub.textContent = `${s.missoes.length} de ${MISSIONS.length} cumpridas`;
 }
 
 function setupTeam(){
@@ -885,10 +898,17 @@ function setupCopyButtons(){
   document.querySelectorAll('[data-copy-schema]').forEach(btn => {
     btn.addEventListener('click', () => copiarTexto(esquema, btn, 'Copiado! Cole na IA'));
   });
+  const cheat = document.getElementById('cheat-list');
   document.querySelectorAll('.kit .cmd').forEach(card => {
     const kw = card.querySelector('.kw');
     const pre = card.querySelector('pre');
     if (!kw || !pre) return;
+    if (cheat) {
+      const item = document.createElement('div');
+      item.className = 'cheat-item';
+      item.innerHTML = `<code>${esc(kw.textContent)}</code><pre>${esc(pre.textContent)}</pre>`;
+      cheat.appendChild(item);
+    }
     const top = document.createElement('div');
     top.className = 'cmd-top';
     const btn = document.createElement('button');
@@ -901,7 +921,46 @@ function setupCopyButtons(){
   });
 }
 
-buildSchema(); setupCopyButtons(); buildMissions(); buildCase(); setupTeam(); updateProgress(); boot();
+function setupTabs(){
+  const tabs = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
+  const panels = Array.from(document.querySelectorAll('.tab-panel'));
+  const ativar = (nome, rolar) => {
+    tabs.forEach(t => {
+      const on = t.dataset.tab === nome;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', String(on));
+    });
+    panels.forEach(p => { p.hidden = p.id !== 'tab-' + nome; });
+    if (rolar) {
+      const header = document.querySelector('.masthead');
+      const topo = header ? header.offsetHeight : 0;
+      if (window.scrollY > topo) window.scrollTo({ top: topo, behavior: 'smooth' });
+    }
+  };
+  tabs.forEach(t => t.addEventListener('click', () => {
+    ativar(t.dataset.tab, true);
+    history.replaceState(null, '', '#' + t.dataset.tab);
+  }));
+  document.querySelectorAll('[data-go-tab]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const alvo = btn.dataset.goTab;
+      ativar(alvo, true);
+      history.replaceState(null, '', '#' + alvo);
+    });
+  });
+  const abrirPorHash = () => {
+    const h = location.hash.replace('#', '');
+    if (h === 'missoes') ativar('missoes', false);
+    else if (h === 'misterio') ativar('misterio', false);
+    else if (h === 'comecar' || h === 'como-funciona' || h === 'conceito' || h === 'kit' || h === 'ia') {
+      ativar('comecar', false);
+    }
+  };
+  window.addEventListener('hashchange', abrirPorHash);
+  abrirPorHash();
+}
+
+buildSchema(); setupCopyButtons(); setupTabs(); buildMissions(); buildCase(); setupTeam(); updateProgress(); boot();
 </script>
 </body>
 </html>
