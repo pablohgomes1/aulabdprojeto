@@ -60,7 +60,7 @@ p code, li code, .tip code{background:var(--chip); color:var(--link); padding:.0
 .mast-right{display:flex; flex-direction:column; align-items:flex-end; gap:8px; font-size:.78rem; font-weight:600}
 .mast-right .links{display:flex; gap:16px; text-transform:uppercase}
 .stamp{font-weight:800; color:var(--red); border:3px solid var(--red); padding:2px 10px; border-radius:4px; transform:rotate(-3deg); display:inline-block; font-size:.85rem; letter-spacing:.06em; background:var(--card)}
-.globalnav{background:var(--green-900); border-top:1px solid #1f6a2c}
+.globalnav{position:sticky; top:0; z-index:100; background:var(--green-900); border-top:1px solid #1f6a2c; box-shadow:0 2px 8px rgba(0,0,0,.22)}
 .globalnav ul{list-style:none; margin:0; padding:0; display:flex; justify-content:flex-start; overflow-x:auto}
 .globalnav li + li{border-left:1px solid #2a6a35}
 .globalnav a{display:block; color:#fff; text-decoration:none; font-size:.84rem; font-weight:600; padding:10px 16px; white-space:nowrap}
@@ -68,7 +68,7 @@ p code, li code, .tip code{background:var(--chip); color:var(--link); padding:.0
 
 /* CORPO */
 .layout{display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; align-items:start; padding-top:24px; padding-bottom:44px}
-.sidebar{display:flex; flex-direction:column; gap:16px; position:sticky; top:calc(env(safe-area-inset-top, 0px) + 12px); max-height:calc(100vh - 24px); overflow-y:auto}
+.sidebar{display:flex; flex-direction:column; gap:16px; position:sticky; top:calc(env(safe-area-inset-top, 0px) + 56px); max-height:calc(100vh - 68px); overflow-y:auto}
 .portlet{border:1px solid var(--line); border-top:3px solid var(--green-800); border-radius:4px; background:var(--card); overflow:hidden}
 .portlet h2{font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--link); background:var(--surface); padding:8px 12px; border-bottom:1px solid var(--line)}
 .portlet ul{list-style:none; margin:0; padding:0}
@@ -88,7 +88,7 @@ p code, li code, .tip code{background:var(--chip); color:var(--link); padding:.0
 .loading{font-size:.8rem; color:var(--muted); padding:8px 12px 10px}
 
 main{display:flex; flex-direction:column; gap:36px; min-width:0}
-section{display:flex; flex-direction:column; gap:16px; scroll-margin-top:16px}
+section{display:flex; flex-direction:column; gap:16px; scroll-margin-top:58px}
 .boxtitle{border:1px solid var(--line); border-top:3px solid var(--green-800); border-radius:4px; background:var(--surface); padding:10px 14px; display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline}
 .boxtitle h2{font-size:1.3rem; font-weight:600; color:var(--link)}
 .boxtitle .eyebrow{margin-left:auto}
@@ -236,19 +236,19 @@ button:disabled{opacity:.5; cursor:wait}
       <span>Ficha nº 009</span>
     </div>
   </div>
-  <nav class="globalnav" aria-label="Menu principal">
-    <div class="inner">
-      <ul>
-        <li><a href="#como-funciona">Como funciona</a></li>
-        <li><a href="#conceito">O que é</a></li>
-        <li><a href="#kit">Kit SQL</a></li>
-        <li><a href="#ia">Usando a IA</a></li>
-        <li><a href="#missoes">Missões</a></li>
-        <li><a href="#misterio">Mistério</a></li>
-      </ul>
-    </div>
-  </nav>
 </header>
+<nav class="globalnav" aria-label="Menu principal">
+  <div class="inner">
+    <ul>
+      <li><a href="#como-funciona">Como funciona</a></li>
+      <li><a href="#conceito">O que é</a></li>
+      <li><a href="#kit">Kit SQL</a></li>
+      <li><a href="#ia">Usando a IA</a></li>
+      <li><a href="#missoes">Missões</a></li>
+      <li><a href="#misterio">Mistério</a></li>
+    </ul>
+  </div>
+</nav>
 
 <div class="inner">
   <div class="layout">
