@@ -78,7 +78,7 @@ p code, li code, .tip code{background:var(--chip); color:var(--link); padding:.0
 /* CORPO */
 .layout{display:grid; grid-template-columns:260px minmax(0,1fr); gap:28px; align-items:start; padding-top:24px; padding-bottom:44px}
 .sidebar{display:flex; flex-direction:column; gap:16px; position:sticky; top:calc(env(safe-area-inset-top, 0px) + 56px); max-height:calc(100vh - 68px); overflow-y:auto}
-.portlet{border:1px solid var(--line); border-top:3px solid var(--green-800); border-radius:4px; background:var(--card); overflow:hidden}
+.portlet{flex-shrink:0; border:1px solid var(--line); border-top:3px solid var(--green-800); border-radius:4px; background:var(--card); overflow:hidden}
 .portlet h2{font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--link); background:var(--surface); padding:8px 12px; border-bottom:1px solid var(--line)}
 .portlet ul{list-style:none; margin:0; padding:0}
 .portlet li a{display:block; padding:8px 12px; font-size:.86rem; color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line)}
@@ -156,17 +156,21 @@ button:disabled{opacity:.5; cursor:wait}
 .out .meta{font-family:var(--f-mono); font-size:.76rem; color:var(--muted)}
 .out .scroll{max-height:340px; overflow:auto}
 .out table th{position:sticky; top:0}
-.out td{background:var(--card)}
+.out td{background:var(--card); white-space:normal; overflow-wrap:break-word}
 .msg{padding:10px 14px; font-size:.92rem}
 .msg.err{background:color-mix(in srgb, var(--red) 12%, var(--card)); border:1px solid color-mix(in srgb, var(--red) 50%, transparent)}
 .msg.ok{background:var(--ok-soft); border:1px solid var(--ok); font-weight:700}
 .msg.almost{background:var(--warn-soft); border:1px solid var(--warn-line)}
 
 .case{border:2px dashed var(--red); padding:18px; display:flex; flex-direction:column; gap:16px; background:var(--card)}
-.case ol{margin:0; padding-left:22px; display:flex; flex-direction:column; gap:10px}
+.case-steps{display:flex; flex-direction:column; gap:12px}
+.case-step{border:1px solid var(--line); border-radius:4px; padding:12px 14px; background:var(--surface); display:flex; flex-direction:column; gap:8px}
+.case-step-head{display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center}
+.case-step pre.passo{margin:0; background:var(--code-bg); color:var(--code-ink); font-family:var(--f-mono); font-size:.84rem; padding:9px 12px; border-radius:3px; overflow-x:auto}
+.case-notes{width:100%; font-family:var(--f-body); font-size:.94rem; padding:8px 10px; border:1px solid var(--line); background:var(--bg); color:var(--ink); border-radius:3px}
 .case details summary{cursor:pointer; color:var(--link); font-weight:700; font-size:.9rem}
 .accuse{display:flex; flex-wrap:wrap; gap:10px; align-items:center}
-.accuse input{flex:1 1 220px; min-width:0; font-family:var(--f-body); font-size:1rem; padding:9px 12px; border:2px solid var(--line); background:var(--bg); color:var(--ink)}
+.accuse input, .accuse select{flex:1 1 220px; min-width:0; font-family:var(--f-body); font-size:1rem; padding:9px 12px; border:2px solid var(--line); background:var(--bg); color:var(--ink); border-radius:2px}
 .reveal{background:var(--ok-soft); border:1px solid var(--ok); padding:16px; display:flex; flex-direction:column; gap:8px}
 
 .sitefooter{background:var(--green-900); color:#e6f1e9; font-size:.85rem}
@@ -321,7 +325,7 @@ button:disabled{opacity:.5; cursor:wait}
           <ol class="steps">
             <li><div><b>Cadastrem a equipe ao lado</b><span>Coloquem o nome da equipe no <b>Placar da equipe</b> e anotem o PIN de 4 números.</span></div></li>
             <li><div><b>Resolvam as 5 missões na aba Missões</b><span>Cada missão certa soma pontos no placar ao vivo. Dica é grátis; ver a resposta pronta zera a missão.</span></div></li>
-            <li><div><b>Descubram quem pegou as coxinhas até as 21:00</b><span>Juntem as pistas na aba <b>Mistério final</b>. Quem tiver mais pontos vence!</span></div></li>
+            <li><div><b>Descubram quem pegou as coxinhas até as <span id="hora-fecha">21:00</span></b><span>Juntem as pistas na aba <b>Mistério final</b>. Quem tiver mais pontos vence!</span></div></li>
           </ol>
           <details class="rules-box">
             <summary>Ver tabela de pontos</summary>
@@ -427,27 +431,66 @@ WHERE idade &gt; 14;</pre></div>
         <section id="misterio">
           <div class="boxtitle"><h2>O sumiço das coxinhas</h2><span class="eyebrow">Desafio final · 50 pontos</span></div>
           <div class="case">
-            <p>A bandeja sumiu na <b>sexta</b>, durante o recreio, entre <b>10:00</b> e <b>10:20</b>. Usem o banco para descobrir quem levou. <b>Cada acusação errada tira 10 pontos</b>, então só acusem quando tiverem certeza.</p>
-            <ol>
-              <li>Leia o que as testemunhas disseram na tabela <code>depoimentos</code>.
-                <details><summary>Dica</summary><p>Mostre todas as colunas da tabela <code>depoimentos</code>.</p></details></li>
-              <li>Use as pistas para filtrar a tabela <code>alunos</code> e anote o <code>id</code> dos suspeitos.
-                <details><summary>Dica</summary><p>Use <code>WHERE</code> com <code>AND</code> nas colunas <code>turma</code> e <code>cor_mochila</code>.</p></details></li>
-              <li>Veja quem passou na catraca da cantina na hora do sumiço em <code>registros_cantina</code>.
-                <details><summary>Dica</summary><p>Filtre por <code>dia</code> e <code>horario &gt;= '10:00' AND horario &lt;= '10:20'</code>.</p></details></li>
-              <li>Compare os <code>id</code> das duas listas. Quem aparece nas duas?</li>
-            </ol>
+            <p>A bandeja sumiu na <b>sexta-feira</b>, no recreio (entre <b>10:00</b> e <b>10:20</b>). Sigam os 3 passos abaixo — cada um já traz o comando quase pronto. <b>Cada acusação errada tira 10 pontos</b>, então só acusem quando tiverem certeza.</p>
+            <div class="case-steps">
+              <div class="case-step">
+                <div class="case-step-head">
+                  <b>1. Leiam os depoimentos</b>
+                  <div class="actions">
+                    <button type="button" class="copy-mini" data-fill-case="SELECT * FROM depoimentos;">Colocar no quadro</button>
+                  </div>
+                </div>
+                <span>Este comando já vem pronto na Mesa de Investigação abaixo — é só clicar em <b>Rodar</b>:</span>
+                <pre class="passo">SELECT * FROM depoimentos;</pre>
+              </div>
+              <div class="case-step">
+                <div class="case-step-head">
+                  <b>2. Achem os suspeitos</b>
+                  <div class="actions">
+                    <button type="button" class="copy-mini" data-fill-case="SELECT * FROM alunos&#10;WHERE turma = '___' AND cor_mochila = '___';">Colocar no quadro</button>
+                    <button type="button" class="copy-mini" data-ai-case="2">Pedir à IA</button>
+                  </div>
+                </div>
+                <span>Usem as pistas do passo 1 (qual turma? qual cor de mochila?) e anotem o <code>id</code> de quem aparecer. Escrevam a turma como <code>9B</code> e a cor em minúsculas:</span>
+                <pre class="passo">SELECT * FROM alunos
+WHERE turma = '___' AND cor_mochila = '___';</pre>
+              </div>
+              <div class="case-step">
+                <div class="case-step-head">
+                  <b>3. Vejam quem entrou na cantina</b>
+                  <div class="actions">
+                    <button type="button" class="copy-mini" data-fill-case="SELECT * FROM registros_cantina&#10;WHERE dia = '___';">Colocar no quadro</button>
+                    <button type="button" class="copy-mini" data-ai-case="3">Pedir à IA</button>
+                  </div>
+                </div>
+                <span>A catraca registra quem passou. Filtrem pelo dia do sumiço (em minúsculas, ex.: <code>sexta</code>) e olhem o horário entre <code>10:00</code> e <code>10:20</code>:</span>
+                <pre class="passo">SELECT * FROM registros_cantina
+WHERE dia = '___';</pre>
+              </div>
+            </div>
+            <p class="tip">O culpado é quem aparece <b>nas duas listas</b>: o <code>id</code> do passo 2 que também aparece no <code>aluno_id</code> do passo 3 na hora do recreio.</p>
             <div class="editor">
               <label class="eyebrow" for="sql-case">Mesa de investigação</label>
-              <textarea id="sql-case" spellcheck="false" placeholder="Escreva sua consulta aqui…"></textarea>
+              <textarea id="sql-case" spellcheck="false" placeholder="Cliquem em 'Colocar no quadro' acima e troquem o ___">SELECT * FROM depoimentos;</textarea>
               <div class="actions"><button class="run" id="run-case" disabled>Rodar</button><span class="kbd-hint">ou Ctrl + Enter</span></div>
               <div class="out" id="out-case"></div>
             </div>
+            <div>
+              <label class="eyebrow" for="case-notes">Anotações da equipe (opcional)</label>
+              <input id="case-notes" class="case-notes" autocomplete="off" placeholder="Ex.: mochila vermelha, 9B, suspeitos id 6 e 9…">
+            </div>
             <form class="accuse" id="accuse">
               <label for="suspect" class="goal" style="flex-basis:100%">Quem levou as coxinhas?</label>
-              <input id="suspect" autocomplete="off" placeholder="Digite o nome do aluno (não o id)">
+              <select id="suspect" disabled>
+                <option value="">-- Escolham o aluno suspeito --</option>
+              </select>
               <button class="run" type="submit">Acusar</button>
             </form>
+            <div class="confirm" id="accuse-confirm" hidden>
+              <span id="accuse-confirm-txt"></span>
+              <button type="button" class="run yes" id="accuse-yes">Confirmar acusação</button>
+              <button type="button" class="no" id="accuse-no">Voltar</button>
+            </div>
             <div id="verdict"></div>
           </div>
         </section>
@@ -508,24 +551,24 @@ const MISSIONS = [
    hint:'Clique em Rodar! O * quer dizer "todas as colunas".',
    answer:'SELECT * FROM alunos;', ref:'SELECT * FROM alunos', check:'names'},
   {title:'Só nome e turma', story:'Às vezes não precisamos da tabela inteira.',
-   goal:'Mostre apenas as colunas nome e turma de todos os alunos.',
-   prefill:'SELECT nome FROM alunos;',
-   hint:'Falta só colocar ", turma" logo depois de nome: SELECT nome, turma FROM alunos;',
+   goal:'Mostre só as colunas nome e turma. Troquem o ___ pela coluna que falta.',
+   prefill:'SELECT nome, ___ FROM alunos;',
+   hint:'Substituam ___ por turma, ficando: SELECT nome, turma FROM alunos;',
    answer:'SELECT nome, turma FROM alunos;', ref:'SELECT nome, turma FROM alunos', check:'cols', cols:['nome','turma']},
   {title:'Chamada do 9º B', story:'A professora quer ver apenas os alunos do 9B.',
-   goal:'Filtre para mostrar só os alunos da turma 9B.',
-   prefill:"SELECT * FROM alunos\nWHERE turma = '';",
-   hint:"Escreva 9B (com B maiúsculo) dentro das aspas simples: WHERE turma = '9B';",
+   goal:'Mostre só os alunos da turma 9B. Troquem o ___ pela turma.',
+   prefill:"SELECT * FROM alunos\nWHERE turma = '___';",
+   hint:"Substituam ___ por 9B (com B maiúsculo, dentro das aspas): WHERE turma = '9B';",
    answer:"SELECT * FROM alunos\nWHERE turma = '9B';", ref:"SELECT nome FROM alunos WHERE turma='9B'", check:'names'},
   {title:'Quem tem mais de 14 anos?', story:'Agora vamos filtrar usando um número.',
-   goal:'Mostre os alunos com idade maior que 14.',
-   prefill:'SELECT * FROM alunos\nWHERE idade > ;',
-   hint:'Complete depois do > com 14 (números não usam aspas!).',
+   goal:'Mostre os alunos com idade maior que 14. Troquem o ___ pelo número.',
+   prefill:'SELECT * FROM alunos\nWHERE idade > ___;',
+   hint:'Substituam ___ por 14 (números não usam aspas!): WHERE idade > 14;',
    answer:'SELECT * FROM alunos\nWHERE idade > 14;', ref:'SELECT nome FROM alunos WHERE idade > 14', check:'names'},
   {title:'Dois filtros juntos', story:'No mistério vocês vão juntar duas pistas ao mesmo tempo.',
-   goal:'Mostre os alunos do 9A que têm 15 anos.',
-   prefill:"SELECT * FROM alunos\nWHERE turma = '9A' AND ;",
-   hint:'Complete depois do AND com idade = 15.',
+   goal:'Mostre os alunos do 9A que têm 15 anos. Troquem o ___ pela idade.',
+   prefill:"SELECT * FROM alunos\nWHERE turma = '9A' AND idade = ___;",
+   hint:'Substituam ___ por 15: WHERE turma = \'9A\' AND idade = 15;',
    answer:"SELECT * FROM alunos\nWHERE turma = '9A' AND idade = 15;", ref:"SELECT nome FROM alunos WHERE turma='9A' AND idade=15", check:'names'},
 ];
 
@@ -570,6 +613,15 @@ async function boot(){
     try { await loadScript('https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.8.0/sql-asm.js'); }
     catch(e) { await loadScript('https://cdn.jsdelivr.net/npm/sql.js@1.8.0/dist/sql-asm.js'); }
     SQL = await initSqlJs();
+    const sel = document.getElementById('suspect');
+    if (sel && sel.tagName === 'SELECT') {
+      const res = runSQL('SELECT nome, turma FROM alunos ORDER BY nome;');
+      if (res.length) {
+        sel.innerHTML = '<option value="">-- Escolham o aluno suspeito --</option>' +
+          res[0].values.map(([nome, turma]) => `<option value="${esc(nome)}">${esc(nome)} (${esc(turma)})</option>`).join('');
+      }
+      sel.disabled = false;
+    }
     status.textContent = 'Banco de dados pronto. Bom trabalho, detetive.';
     document.querySelectorAll('button.run[disabled]').forEach(b => b.disabled = false);
   } catch(e) {
@@ -685,6 +737,8 @@ function updateProgress(){
     card.classList.toggle('revealed', seen);
     card.querySelector('.pts').textContent = seen ? '0 pts · resposta vista' : done ? `+${m.pts} pts` : `${m.pts} pts`;
   });
+  const horaFecha = document.getElementById('hora-fecha');
+  if (horaFecha) horaFecha.textContent = horaBR(SERVIDOR.fecha);
   const tabCount = document.getElementById('tab-missoes-count');
   if (tabCount) tabCount.textContent = `${s.missoes.length}/${MISSIONS.length}`;
   const missoesSub = document.getElementById('missoes-sub');
@@ -746,6 +800,7 @@ function buildMissions(){
         <div class="actions">
           <button class="run" disabled>Rodar</button>
           <button class="btn-hint" type="button">Dica</button>
+          <button class="btn-ai" type="button">Pedir à IA</button>
           <button class="btn-ans" type="button">Ver resposta</button>
           <span class="kbd-hint">ou Ctrl + Enter</span>
         </div>
@@ -788,6 +843,13 @@ function buildMissions(){
     card.querySelector('.run').addEventListener('click', run);
     ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
     card.querySelector('.btn-hint').addEventListener('click', () => { const h = card.querySelector('.hint'); h.hidden = !h.hidden; });
+    const btnAi = card.querySelector('.btn-ai');
+    if (btnAi) {
+      btnAi.addEventListener('click', () => {
+        const prompt = `Tenho uma tabela SQLite chamada alunos (id, nome, turma, idade, lanche_favorito, cor_mochila). Preciso de um comando SQL para: ${m.goal.replace(/Troquem o ___.*$/, '').trim()} Me dê só o comando SQL e explique em português simples.`;
+        copiarTexto(prompt, btnAi, 'Pedido copiado!');
+      });
+    }
     const ans = card.querySelector('.answer'), conf = card.querySelector('.confirm');
     card.querySelector('.btn-ans').addEventListener('click', () => {
       if (!ans.hidden) { ans.hidden = true; return; }
@@ -817,16 +879,46 @@ function buildCase(){
   document.getElementById('run-case').addEventListener('click', run);
   ta.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); } });
 
+  document.querySelectorAll('[data-fill-case]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      ta.value = btn.getAttribute('data-fill-case');
+      ta.focus();
+      const orig = btn.dataset.orig || (btn.dataset.orig = btn.textContent);
+      btn.textContent = 'No quadro!';
+      clearTimeout(btn._fillTimer);
+      btn._fillTimer = setTimeout(() => { btn.textContent = orig; }, 1500);
+    });
+  });
+
+  const PROMPTS_CASE = {
+    '2': 'Tenho uma tabela SQLite chamada alunos com as colunas: id, nome, turma, idade, lanche_favorito, cor_mochila. Quero filtrar os alunos que são da turma [COLOQUE A TURMA] e têm mochila da cor [COLOQUE A COR]. Me dê o comando SQL e explique passo a passo.',
+    '3': 'Tenho uma tabela SQLite chamada registros_cantina com as colunas: id, aluno_id, dia, horario. Quero ver quem passou na catraca no dia [COLOQUE O DIA] entre 10:00 e 10:20. Me dê o comando SQL e explique passo a passo.',
+  };
+  document.querySelectorAll('[data-ai-case]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const p = PROMPTS_CASE[btn.getAttribute('data-ai-case')];
+      if (p) copiarTexto(p, btn, 'Pedido copiado!');
+    });
+  });
+
+  const notes = document.getElementById('case-notes');
+  if (notes) {
+    try { const saved = localStorage.getItem('detetives-dados-notas'); if (saved) notes.value = saved; } catch(e) {}
+    notes.addEventListener('input', () => {
+      try { localStorage.setItem('detetives-dados-notas', notes.value); } catch(e) {}
+    });
+  }
+
   const form = document.getElementById('accuse'), btn = form.querySelector('button');
-  form.addEventListener('submit', e => {
-    e.preventDefault();
-    const v = document.getElementById('suspect').value.trim();
-    const box = document.getElementById('verdict');
-    const aviso = (cls, t) => { box.innerHTML = `<div class="msg ${cls}">${t}</div>`; };
-    if (!v) { aviso('almost', 'Escrevam um nome.'); return; }
-    if (!equipe) { aviso('almost', 'Cadastrem a equipe no placar (na coluna ao lado) antes de acusar.'); return; }
-    if (fase !== 'aberto') { aviso('almost', 'O placar está encerrado. Não dá mais para acusar.'); return; }
-    btn.disabled = true; aviso('almost', 'Conferindo com a coordenação…');
+  const confBox = document.getElementById('accuse-confirm'), confTxt = document.getElementById('accuse-confirm-txt');
+  const confYes = document.getElementById('accuse-yes'), confNo = document.getElementById('accuse-no');
+  const box = document.getElementById('verdict');
+  const aviso = (cls, t) => { box.innerHTML = `<div class="msg ${cls}">${t}</div>`; };
+  let pendente = '';
+
+  const enviarAcusacao = (v) => {
+    btn.disabled = true; confYes.disabled = true;
+    aviso('almost', 'Conferindo com a coordenação…');
     chamar('api_acusar', equipe.id, v)
       .then(r => {
         aplicarResposta(r);
@@ -841,7 +933,27 @@ function buildCase(){
         aviso('err', esc(r.mensagem) + (r.penalidade ? ` <b>−${r.penalidade} pontos.</b>` : ''));
       })
       .catch(() => aviso('err', SEM_CONEXAO))
-      .finally(() => { btn.disabled = false; });
+      .finally(() => { btn.disabled = false; confYes.disabled = false; });
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = document.getElementById('suspect').value.trim();
+    if (!v) { aviso('almost', 'Escolham um aluno na lista antes de acusar.'); return; }
+    if (!equipe) { aviso('almost', 'Cadastrem a equipe no placar (na coluna ao lado) antes de acusar.'); return; }
+    if (fase !== 'aberto') { aviso('almost', 'O placar está encerrado. Não dá mais para acusar.'); return; }
+    if (estado && estado.resolveu) { enviarAcusacao(v); return; }
+    pendente = v;
+    confTxt.textContent = `Acusar ${v}? Se estiver errado, a equipe perde 10 pontos.`;
+    confBox.hidden = false;
+  });
+
+  confNo.addEventListener('click', () => { confBox.hidden = true; pendente = ''; });
+  confYes.addEventListener('click', () => {
+    const v = pendente;
+    confBox.hidden = true;
+    pendente = '';
+    if (v) enviarAcusacao(v);
   });
 }
 
