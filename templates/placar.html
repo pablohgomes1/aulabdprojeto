@@ -105,7 +105,7 @@ function desenhar(r){
   const e = r.equipes;
   document.getElementById('podium').innerHTML = slot(e[1], 'p2', '2º') + slot(e[0], 'p1', '1º') + slot(e[2], 'p3', '3º');
   document.getElementById('lista').innerHTML = e.length
-    ? e.map(t => `<tr><td class="pos">${t.pos}º</td><td class="nome">${esc(t.nome)}${t.primeira ? '<span class="tag first">1ª no mistério</span>' : t.resolveu ? '<span class="tag">mistério resolvido</span>' : ''}</td><td class="num">${t.missoes} de 9</td><td class="num pontos">${t.pontos}</td></tr>`).join('')
+    ? e.map(t => `<tr><td class="pos">${t.pos}º</td><td class="nome">${esc(t.nome)}${t.primeira ? '<span class="tag first">1ª no mistério</span>' : t.resolveu ? '<span class="tag">mistério resolvido</span>' : ''}</td><td class="num">${t.missoes} de 5</td><td class="num pontos">${t.pontos}</td></tr>`).join('')
     : '<tr><td colspan="4" class="vazio-lista">Nenhuma equipe cadastrada ainda.</td></tr>';
   document.getElementById('atualizado').textContent = 'Atualizado às ' + hora(Date.now() + diferenca, true) + ' · atualiza sozinho a cada 10 segundos';
   document.getElementById('erro').textContent = '';

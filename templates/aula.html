@@ -256,7 +256,7 @@ button:disabled{opacity:.5; cursor:wait}
   <div class="inner">
     <div class="tablist" role="tablist">
       <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="comecar">1. Começar e Guia</button>
-      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="missoes">2. Missões <span class="tab-badge" id="tab-missoes-count">0/9</span></button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="missoes">2. Missões <span class="tab-badge" id="tab-missoes-count">0/5</span></button>
       <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="misterio">3. Mistério final</button>
     </div>
   </div>
@@ -320,7 +320,7 @@ button:disabled{opacity:.5; cursor:wait}
           <div class="boxtitle"><h2>Como vai funcionar</h2><span class="eyebrow">3 passos</span></div>
           <ol class="steps">
             <li><div><b>Cadastrem a equipe ao lado</b><span>Coloquem o nome da equipe no <b>Placar da equipe</b> e anotem o PIN de 4 números.</span></div></li>
-            <li><div><b>Resolvam as 9 missões na aba Missões</b><span>Cada missão certa soma pontos no placar ao vivo. Dica é grátis; ver a resposta pronta zera a missão.</span></div></li>
+            <li><div><b>Resolvam as 5 missões na aba Missões</b><span>Cada missão certa soma pontos no placar ao vivo. Dica é grátis; ver a resposta pronta zera a missão.</span></div></li>
             <li><div><b>Descubram quem pegou as coxinhas até as 21:00</b><span>Juntem as pistas na aba <b>Mistério final</b>. Quem tiver mais pontos vence!</span></div></li>
           </ol>
           <details class="rules-box">
@@ -330,8 +330,7 @@ button:disabled{opacity:.5; cursor:wait}
                 <table class="ptable">
                   <thead><tr><th>O que vale ponto</th><th>Pontos</th></tr></thead>
                   <tbody>
-                    <tr><td>Missões 1 a 8 (principais)</td><td>5 a 20 cada · 100 no total</td></tr>
-                    <tr><td>Missão 9 (plus, para quem terminar as principais)</td><td>20</td></tr>
+                    <tr><td>Missões 1 a 5</td><td>10 a 25 cada · 100 no total</td></tr>
                     <tr><td>Resolver o mistério das coxinhas</td><td>50</td></tr>
                     <tr><td>Primeira equipe a resolver o mistério (o placar descobre sozinho)</td><td>+20</td></tr>
                     <tr class="sub"><td>Cada acusação errada no mistério</td><td>−10</td></tr>
@@ -368,22 +367,16 @@ button:disabled{opacity:.5; cursor:wait}
 
         <section id="kit">
           <div class="boxtitle"><h2>Kit do detetive: SQL</h2><span class="eyebrow">Parte 2</span></div>
-          <p>SQL é a língua para conversar com o banco. Dá para ler quase como português:</p>
+          <p>São só 5 comandos para dominar o jogo todo:</p>
           <div class="kit">
             <div class="cmd"><span class="kw">SELECT … FROM …</span><span class="pt"><b>Mostre</b> estas colunas <b>da tabela</b>…</span><pre>SELECT nome, turma FROM alunos;</pre></div>
             <div class="cmd"><span class="kw">*</span><span class="pt">Asterisco quer dizer <b>todas as colunas</b>.</span><pre>SELECT * FROM alunos;</pre></div>
             <div class="cmd"><span class="kw">WHERE</span><span class="pt"><b>Onde</b>… (o filtro). Texto vai entre aspas simples.</span><pre>SELECT * FROM alunos
 WHERE turma = '9B';</pre></div>
-            <div class="cmd"><span class="kw">AND / OR</span><span class="pt"><b>E</b> (as duas coisas) / <b>OU</b> (qualquer uma).</span><pre>SELECT * FROM alunos
+            <div class="cmd"><span class="kw">AND</span><span class="pt"><b>E</b> (junta dois filtros ao mesmo tempo).</span><pre>SELECT * FROM alunos
 WHERE turma = '9A' AND idade = 15;</pre></div>
-            <div class="cmd"><span class="kw">ORDER BY</span><span class="pt"><b>Ordene por</b>… Use <code>DESC</code> para inverter.</span><pre>SELECT * FROM alunos
-ORDER BY idade DESC;</pre></div>
-            <div class="cmd"><span class="kw">COUNT(*)</span><span class="pt"><b>Conte</b> quantas linhas apareceram.</span><pre>SELECT COUNT(*) FROM alunos;</pre></div>
-            <div class="cmd"><span class="kw">LIKE</span><span class="pt"><b>Parecido com</b>… O <code>%</code> quer dizer "qualquer coisa".</span><pre>SELECT * FROM alunos
-WHERE nome LIKE 'A%';</pre></div>
-            <div class="cmd"><span class="kw">&gt; &lt; =</span><span class="pt">Maior, menor, igual. Também vale <code>&gt;=</code> e <code>&lt;=</code>.</span><pre>SELECT * FROM alunos
-WHERE idade &gt;= 15;</pre></div>
-            <div class="cmd"><span class="kw">INSERT INTO</span><span class="pt"><b>Adicione</b> uma nova linha na tabela.</span><pre>INSERT INTO alunos VALUES (21, 'Ana', '9A', 14, 'pastel', 'azul');</pre></div>
+            <div class="cmd"><span class="kw">&gt; &lt; =</span><span class="pt">Maior, menor, igual (também vale <code>&gt;=</code> e <code>&lt;=</code>).</span><pre>SELECT * FROM alunos
+WHERE idade &gt; 14;</pre></div>
           </div>
           <p class="tip">Termine cada pergunta com <code>;</code>. Dentro das aspas simples, maiúscula faz diferença: <code>'9B'</code> ≠ <code>'9b'</code>.</p>
         </section>
@@ -416,8 +409,8 @@ WHERE idade &gt;= 15;</pre></div>
 
       <div class="tab-panel" id="tab-missoes" role="tabpanel" hidden>
         <section id="missoes">
-          <div class="boxtitle"><h2>Missões SQL</h2><span class="eyebrow" id="missoes-sub">0 de 9 cumpridas</span></div>
-          <p>Escrevam o comando no quadro escuro e cliquem em <b>Rodar</b>. Podem errar à vontade: o banco volta ao normal a cada tentativa.</p>
+          <div class="boxtitle"><h2>Missões SQL</h2><span class="eyebrow" id="missoes-sub">0 de 5 cumpridas</span></div>
+          <p>Já deixamos o começo de cada comando pronto no quadro escuro — é só completar e clicar em <b>Rodar</b>!</p>
           <div class="msg almost" id="aviso-sem-equipe"><b>Antes de começar:</b> cadastrem o nome da equipe no <b>Placar da equipe</b> (coluna ao lado) para os pontos serem salvos!</div>
           <details class="rules-box">
             <summary>Abrir cola rápida de SQL</summary>
@@ -510,46 +503,34 @@ const TABLE_INFO = [
 ];
 
 const MISSIONS = [
-  {title:'Abra o arquivo', story:'Todo detetive começa olhando o arquivo inteiro.',
-   goal:'Mostre todas as colunas e todos os alunos.', prefill:'SELECT * FROM alunos;',
-   hint:'Já deixamos o comando pronto. É só clicar em Rodar! O * quer dizer "todas as colunas".',
+  {title:'Abra a tabela', story:'Todo detetive começa olhando os dados inteiros.',
+   goal:'Mostre todos os alunos (já deixamos pronto, é só clicar em Rodar!).', prefill:'SELECT * FROM alunos;',
+   hint:'Clique em Rodar! O * quer dizer "todas as colunas".',
    answer:'SELECT * FROM alunos;', ref:'SELECT * FROM alunos', check:'names'},
-  {title:'Só o que interessa', story:'Tabela grande cansa. Vamos ver só o essencial.',
+  {title:'Só nome e turma', story:'Às vezes não precisamos da tabela inteira.',
    goal:'Mostre apenas as colunas nome e turma de todos os alunos.',
-   hint:'Troque o * pelos nomes das colunas, separados por vírgula.',
+   prefill:'SELECT nome FROM alunos;',
+   hint:'Falta só colocar ", turma" logo depois de nome: SELECT nome, turma FROM alunos;',
    answer:'SELECT nome, turma FROM alunos;', ref:'SELECT nome, turma FROM alunos', check:'cols', cols:['nome','turma']},
-  {title:'Chamada do 9º B', story:'A professora quer saber quem é do 9B.',
-   goal:'Mostre os alunos da turma 9B.',
-   hint:'Use WHERE turma = \'9B\'. Lembre das aspas simples e do B maiúsculo.',
+  {title:'Chamada do 9º B', story:'A professora quer ver apenas os alunos do 9B.',
+   goal:'Filtre para mostrar só os alunos da turma 9B.',
+   prefill:"SELECT * FROM alunos\nWHERE turma = '';",
+   hint:"Escreva 9B (com B maiúsculo) dentro das aspas simples: WHERE turma = '9B';",
    answer:"SELECT * FROM alunos\nWHERE turma = '9B';", ref:"SELECT nome FROM alunos WHERE turma='9B'", check:'names'},
-  {title:'Os veteranos', story:'Quem já passou dos 14 anos?',
+  {title:'Quem tem mais de 14 anos?', story:'Agora vamos filtrar usando um número.',
    goal:'Mostre os alunos com idade maior que 14.',
-   hint:'Números não precisam de aspas. Use o sinal >.',
+   prefill:'SELECT * FROM alunos\nWHERE idade > ;',
+   hint:'Complete depois do > com 14 (números não usam aspas!).',
    answer:'SELECT * FROM alunos\nWHERE idade > 14;', ref:'SELECT nome FROM alunos WHERE idade > 14', check:'names'},
-  {title:'Lista em ordem', story:'A diretora pediu a lista de chamada em ordem alfabética.',
-   goal:'Mostre todos os alunos ordenados pelo nome, de A a Z.',
-   hint:'ORDER BY vem depois do FROM (e depois do WHERE, se tiver).',
-   answer:'SELECT * FROM alunos\nORDER BY nome;', ref:'SELECT nome FROM alunos ORDER BY nome', check:'names', ordered:true},
-  {title:'Fã-clube da coxinha', story:'Quantas pessoas têm coxinha como lanche favorito? Isso vai ser importante...',
-   goal:'Conte quantos alunos têm lanche_favorito igual a coxinha.',
-   hint:'Use SELECT COUNT(*) FROM alunos e um WHERE no lanche_favorito.',
-   answer:"SELECT COUNT(*) FROM alunos\nWHERE lanche_favorito = 'coxinha';", ref:"SELECT COUNT(*) FROM alunos WHERE lanche_favorito='coxinha'", check:'value'},
-  {title:'Dois filtros', story:'Agora com duas condições ao mesmo tempo.',
+  {title:'Dois filtros juntos', story:'No mistério vocês vão juntar duas pistas ao mesmo tempo.',
    goal:'Mostre os alunos do 9A que têm 15 anos.',
-   hint:'Junte as duas condições com AND.',
+   prefill:"SELECT * FROM alunos\nWHERE turma = '9A' AND ;",
+   hint:'Complete depois do AND com idade = 15.',
    answer:"SELECT * FROM alunos\nWHERE turma = '9A' AND idade = 15;", ref:"SELECT nome FROM alunos WHERE turma='9A' AND idade=15", check:'names'},
-  {title:'Começa com M', story:'Uma testemunha lembra só da primeira letra de um nome.',
-   goal:'Mostre os alunos cujo nome começa com a letra M.',
-   hint:"Use LIKE 'M%'. O % quer dizer \"qualquer coisa depois\".",
-   answer:"SELECT * FROM alunos\nWHERE nome LIKE 'M%';", ref:"SELECT nome FROM alunos WHERE nome LIKE 'M%'", check:'names'},
-  {title:'Plus: entre para a escola', story:'Banco de dados não serve só para ler. Dá para guardar coisas novas.',
-   goal:'Cadastre você como aluno nº 21 com INSERT e depois mostre a sua linha com SELECT.',
-   hint:'Escreva dois comandos, cada um terminando com ;. O INSERT segue a ordem das colunas: id, nome, turma, idade, lanche_favorito, cor_mochila.',
-   answer:"INSERT INTO alunos VALUES (21, 'Seu Nome', '9A', 14, 'pastel', 'azul');\nSELECT * FROM alunos WHERE id = 21;", check:'insert'},
 ];
 
-const PTS = [5, 10, 10, 10, 15, 15, 15, 20, 20];
-MISSIONS.forEach((m, i) => { m.pts = PTS[i]; m.plus = i === MISSIONS.length - 1; });
+const PTS = [10, 20, 20, 25, 25];
+MISSIONS.forEach((m, i) => { m.pts = PTS[i]; m.plus = false; });
 const MAX_PTS = PTS.reduce((a, b) => a + b, 0) + 50 + 20;
 
 // Estado vem do servidor (planilha). No navegador fica só o id da equipe, para não perder ao recarregar.
@@ -690,11 +671,8 @@ function updateProgress(){
   }
   document.getElementById('score').textContent = s.pontos;
   document.getElementById('bar').style.width = Math.min(100, s.pontos / MAX_PTS * 100) + '%';
-  const main = MISSIONS.filter(m => !m.plus).length;
-  const mainDone = s.missoes.filter(id => id !== 'm' + MISSIONS.length).length;
   const rows = [
-    ['Missões principais', `${mainDone} de ${main}`],
-    ['Plus', s.missoes.includes('m' + MISSIONS.length) ? 'feita' : '—'],
+    ['Missões', `${s.missoes.length} de ${MISSIONS.length}`],
     ['Mistério', s.resolveu ? (s.primeira ? 'resolvido · 1ª equipe!' : 'resolvido') : 'em aberto'],
   ];
   if (s.erros) rows.push(['Acusações erradas', `${s.erros} (−${s.erros * 10})`]);

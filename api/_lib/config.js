@@ -8,15 +8,11 @@ const FECHA = process.env.FECHA || '2026-12-03T21:00:00-03:00'; // placar congel
 const FUSO = 'America/Sao_Paulo';
 
 const PONTOS_MISSAO = {
-  m1: 5,
-  m2: 10,
-  m3: 10,
-  m4: 10,
-  m5: 15,
-  m6: 15,
-  m7: 15,
-  m8: 20,
-  m9: 20,
+  m1: 10,
+  m2: 20,
+  m3: 20,
+  m4: 25,
+  m5: 25,
 };
 
 const PONTOS_MISTERIO = 50;
